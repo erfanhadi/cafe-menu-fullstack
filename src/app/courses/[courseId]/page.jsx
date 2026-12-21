@@ -1,6 +1,6 @@
 import axios from "axios";
 import { notFound } from "next/navigation";
-import CourseDetails from "../../components/template/CourseDetails";
+import CourseDetails from "../../components/template/ProductDetails";
 
 
 export default async function page({ params }) {

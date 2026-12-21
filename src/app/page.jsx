@@ -1,5 +1,5 @@
 import axios from "axios";
-import CourseCard from "./components/Home/CourseCard";
+import CourseCard from "./components/Home/productCard";
 
 export default async function Home() {
   let courses;
