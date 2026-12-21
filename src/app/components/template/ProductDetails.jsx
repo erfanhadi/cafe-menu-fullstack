@@ -3,7 +3,7 @@
 import { FaCartPlus, FaDotCircle } from "react-icons/fa";
 import FastOrderButton from "../common/Button/FastOrderButton";
 
-const CourseDetails = ({course}) => {
+const ProductDetails = ({product}) => {
 
     return (
         <>
@@ -18,7 +18,7 @@ const CourseDetails = ({course}) => {
                 <div className="flex flex-col justify-between h-[332px] w-1/2">
                     <div className="space-y-7">
                         <h1 className="font-extrabold line-clamp-2 text-3xl text-coffee-cream">
-                            {course?.title}
+                            {product?.title}
                         </h1>
                         <div className="flex items-center gap-2 ms-3">
                             <FaDotCircle className="text-2xl text-coffee-caramel" />
@@ -30,7 +30,7 @@ const CourseDetails = ({course}) => {
                         <div className="flex items-center justify-between">
                             <div className="flex items-end gap-1">
                                 <p className="font-black text-3xl">
-                                    {course?.price?.toLocaleString("fa-IR")}
+                                    {product?.price?.toLocaleString("fa-IR")}
                                 </p>
                                 <span className="opacity-70 text-coffee-cream">تومان</span>
                             </div>
@@ -38,17 +38,17 @@ const CourseDetails = ({course}) => {
                                 <FaCartPlus className="text-2xl" />
                                 افزودن
                             </button>{" "}
-                            <FastOrderButton fastOrder={course?.fastOrder} courseId={course?._id} position={"absolute"}/>
+                            <FastOrderButton fastOrder={product?.fastOrder} productId={product?._id} position={"absolute"}/>
                         </div>
                     </div>
                 </div>
             </section>
             <div className="max-w-[1200px] mx-auto  text-justify space-y-5 mt-20 mb-40">
                 <h3 className="font-black text-2xl">توضیحات  محصول :</h3>
-                <p className="opacity-50 text-coffee-cream">{course?.description}</p>
+                <p className="opacity-50 text-coffee-cream">{product?.description}</p>
             </div>
         </>
     );
 };
 
-export default CourseDetails;
+export default ProductDetails;

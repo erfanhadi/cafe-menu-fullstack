@@ -4,7 +4,7 @@ import clsx from "clsx";
 import { useState } from "react";
 import { BiSolidZap } from "react-icons/bi";
 
-function FastOrderButton({fastOrder , courseId ,position}) {
+function FastOrderButton({fastOrder , productId ,position}) {
     const [isFastOrder, setIsFastOrder] = useState(fastOrder);
     const [loading, setLoading] = useState(false);
 
@@ -13,7 +13,7 @@ function FastOrderButton({fastOrder , courseId ,position}) {
         setLoading(true);
         try {
             await new Promise(resolve => setTimeout(resolve, 3000)); // Simulate a delay for animation purposes
-            const response = await axios.patch(`http://localhost:3000/api/products/${courseId}`, { fastOrder: newFastOrder });
+            const response = await axios.patch(`http://localhost:3000/api/products/${productId}`, { fastOrder: newFastOrder });
             setIsFastOrder(response.data.data.fastOrder);
         } catch (error) {
             console.error("Error updating fast order status:", error);

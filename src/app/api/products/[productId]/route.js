@@ -1,4 +1,3 @@
-// import courses from "@/app/Data/Courses"
 import Product from "@/app/libs/models/Products";
 import { connectToDB } from "@/app/libs/DB";
 import { isValidObjectId } from "mongoose";

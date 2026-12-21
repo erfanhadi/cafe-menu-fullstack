@@ -1,4 +1,3 @@
-// import courses from "@/app/Data/Courses"
 import { connectToDB } from "@/app/libs/DB";
 import Product from "@/app/libs/models/Products";
 import { productSchema } from "@/app/validators/product";

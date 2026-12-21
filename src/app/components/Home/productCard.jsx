@@ -7,23 +7,23 @@ import { FaCartPlus } from "react-icons/fa6";
 import FastOrderButton from "../common/Button/FastOrderButton";
 
 
-const CourseCard = ({ _id, title, description, img, price ,fastOrder }) => {
-    const COURSE_URL = `/courses/${_id}`;
+const productCard = ({ _id, title, description, img, price ,fastOrder }) => {
+    const PRODUCT_URL = `/products/${_id}`;
 
     return (
         <article className="relative w-[full] pt-3 overflow-hidden h-97 border flex flex-col justify-between rounded-lg border-coffee-walnut/60 bg-radial-[at_0%_0%] from-coffee-latte/50 to-coffee-mocha to-40%  *:p-3 space-y-3">
-            <FastOrderButton fastOrder={fastOrder} courseId={_id} position={"absolute"} />
+            <FastOrderButton fastOrder={fastOrder} productId={_id} position={"absolute"} />
             <header className="w-[90%] p-0! mx-auto min-h-[148px] rounded-lg overflow-hidden border  border-coffee-walnut/18 shadow-xl">
-                <Link href={COURSE_URL}>
+                <Link href={PRODUCT_URL}>
                     <img src="@/../images/eslint.webp" className="size-full object-cover" alt="" />
                 </Link>
             </header>
             <main className="space-y-3 py-0! h-full flex flex-col justify-between">
                 <h3 className="text-coffee-cream text-base  font-bold! line-clamp-2">
-                    <Link href={COURSE_URL || "#"}>{title}</Link>
+                    <Link href={PRODUCT_URL || "#"}>{title}</Link>
                 </h3>
                 <p className="text-coffee-cream text-sm line-clamp-2 opacity-60 ">
-                    <Link href={COURSE_URL || "#"}>{description}</Link>
+                    <Link href={PRODUCT_URL || "#"}>{description}</Link>
                 </p>
                 <div className="flex items-center gap-2">
                     <FaDotCircle className="text-sm text-coffee-caramel" />
@@ -57,4 +57,4 @@ const CourseCard = ({ _id, title, description, img, price ,fastOrder }) => {
     );
 };
 
-export default CourseCard;
+export default productCard;
