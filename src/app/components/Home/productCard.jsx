@@ -1,3 +1,4 @@
+"use client"
 import Link from "next/link";
 import { FaDotCircle } from "react-icons/fa";
 import ClickSpark from "../common/Button/clickSpark";
@@ -6,8 +7,7 @@ import { FaCartPlus } from "react-icons/fa6";
 
 import FastOrderButton from "../common/Button/FastOrderButton";
 
-
-const CourseCard = ({ _id, title, description, img, price ,fastOrder }) => {
+const CourseCard = ({ _id, title, description, img, price ,fastOrder , addToCart }) => {
     const COURSE_URL = `/courses/${_id}`;
 
     return (
@@ -41,7 +41,9 @@ const CourseCard = ({ _id, title, description, img, price ,fastOrder }) => {
                         sparkRadius={30}
                         duration={500}
                     >
-                        <button className="flex items-center px-12 py-2 rounded-xl text-2xl text-coffee-cream transition-all duration-150 border cursor-pointer border-coffee-cream/60 bg-coffee-latte hover:opacity-90 gap-1">
+                        <button
+                        onClick={() => addToCart(_id)}
+                        className="flex items-center px-12 py-2 rounded-xl text-2xl text-coffee-cream transition-all duration-150 border cursor-pointer border-coffee-cream/60 bg-coffee-latte hover:opacity-90 gap-1">
                             <FaCartPlus />
                         </button>
                     </ClickSpark>
