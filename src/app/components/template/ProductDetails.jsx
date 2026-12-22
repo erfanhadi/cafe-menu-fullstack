@@ -2,8 +2,10 @@
 
 import { FaCartPlus, FaDotCircle } from "react-icons/fa";
 import FastOrderButton from "../common/Button/FastOrderButton";
+import useShoppingCart from "@/app/Hook/useShoppingCart";
 
 const CourseDetails = ({course}) => {
+    const {cart , addToCart} = useShoppingCart(course);
 
     return (
         <>
@@ -34,7 +36,9 @@ const CourseDetails = ({course}) => {
                                 </p>
                                 <span className="opacity-70 text-coffee-cream">تومان</span>
                             </div>
-                            <button className="h-15 transition-all duration-150 hover:opacity-90 select-none text-lg flex items-center justify-center rounded-md bg-gradient-to-t border border-coffee-caramel from-coffee-caramel to-coffee-latte gap-2 text-coffee-cream max-w-max ms-auto px-12 cursor-pointer">
+                            <button
+                            onClick={() => addToCart(course?._id)}
+                            className="h-15 transition-all duration-150 hover:opacity-90 select-none text-lg flex items-center justify-center rounded-md bg-gradient-to-t border border-coffee-caramel from-coffee-caramel to-coffee-latte gap-2 text-coffee-cream max-w-max ms-auto px-12 cursor-pointer">
                                 <FaCartPlus className="text-2xl" />
                                 افزودن
                             </button>{" "}

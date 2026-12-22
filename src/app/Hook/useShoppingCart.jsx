@@ -1,10 +1,14 @@
 "use client"
-import { useEffect, useState } from 'react'
+import { useState } from 'react'
 
 function useShoppingCart(products) {
     const [cart , setCart] = useState([]);
     const addToCart = (id) => {
-        const mainProduct = products.find((product)=> product._id === id);
+        const mainProduct = Array.isArray(products)
+            ? products.find((product) => product._id === id)
+            : products?._id === id
+                ? products
+                : null;
 
         if (mainProduct) {
             setCart([...cart , mainProduct]);
