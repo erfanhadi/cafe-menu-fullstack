@@ -4,6 +4,7 @@ import CartModal from "./components/ShoppingCart/CartModal";
 
 export default async function Home() {
   let courses;
+  const isModalOpen = true;//test
   try {
     const response = await axios.get("http://localhost:3000/api/products");
     courses = response.data.data
@@ -15,7 +16,7 @@ export default async function Home() {
   return (
     <>
       <ProductsList courses={courses}/>
-      <CartModal/>
+      {isModalOpen && <CartModal/>}
     </>
   );
 }
