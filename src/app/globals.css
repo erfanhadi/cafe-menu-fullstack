@@ -45,7 +45,3 @@ body {
   background: #986e49;
   border-radius: 10px;
 }
-.custom-scrollbar{
-  scrollbar-width: thin;
-  scrollbar-color: #986e49 transparent ;
-}
