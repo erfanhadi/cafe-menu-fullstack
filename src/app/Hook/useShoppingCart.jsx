@@ -1,8 +1,9 @@
 "use client"
-import { useState } from 'react'
+import { useContext } from 'react'
+import CartContext from '../context/ShoppingCart';
 
 function useShoppingCart(products) {
-    const [cart , setCart] = useState([]);
+    const {cart ,setCart} = useContext(CartContext)
     const addToCart = (id) => {
         const mainProduct = Array.isArray(products)
             ? products.find((product) => product._id === id)
@@ -14,7 +15,7 @@ function useShoppingCart(products) {
             setCart([...cart , mainProduct]);
         }
     };
-    return{cart , setCart , addToCart};
+    return{addToCart};
 }
 
 export default useShoppingCart

@@ -5,7 +5,7 @@ import CourseCard from "./productCard";
 
 
 function ProductsList({ courses }) {
-    const { cart, addToCart } = useShoppingCart(courses);
+    const { addToCart } = useShoppingCart(courses);
     return (
         <div
             className="grid mt-25 mb-40 grid-cols-4 max-w-[1200px]  mx-auto gap-5 relative z-40"

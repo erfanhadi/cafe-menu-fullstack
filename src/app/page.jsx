@@ -1,6 +1,7 @@
 import axios from "axios";
 import ProductsList from "./components/Home/ProductsList";
 import CartModal from "./components/ShoppingCart/CartModal";
+import CartProvider from "./context/CartProvider";
 
 export default async function Home() {
   let courses;
@@ -15,8 +16,10 @@ export default async function Home() {
 
   return (
     <>
+    <CartProvider>
       <ProductsList courses={courses}/>
       {isModalOpen && <CartModal/>}
+    </CartProvider>
     </>
   );
 }
