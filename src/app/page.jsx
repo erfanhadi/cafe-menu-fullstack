@@ -1,6 +1,6 @@
 import axios from "axios";
-import CourseCard from "./components/Home/productCard";
 import ProductsList from "./components/Home/ProductsList";
+import CartModal from "./components/ShoppingCart/CartModal";
 
 export default async function Home() {
   let courses;
@@ -13,6 +13,9 @@ export default async function Home() {
 
 
   return (
-    <ProductsList courses={courses}/>
+    <>
+      <ProductsList courses={courses}/>
+      <CartModal/>
+    </>
   );
 }
