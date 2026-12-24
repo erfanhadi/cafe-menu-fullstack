@@ -16,10 +16,8 @@ export default async function Home() {
 
   return (
     <>
-    <CartProvider>
       <ProductsList courses={courses}/>
       {isModalOpen && <CartModal/>}
-    </CartProvider>
     </>
   );
 }

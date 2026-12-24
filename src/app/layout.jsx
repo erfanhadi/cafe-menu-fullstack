@@ -3,6 +3,7 @@ import "./globals.css";
 import Header from "./components/common/Header";
 import BackgroundUi from "./components/common/BackgroundUi";
 import { Geist } from "next/font/google";
+import { CartProvider } from "./context/CartProvider";
 
 const geist = Geist({subsets:['latin'],variable:'--font-sans'});
 
@@ -44,7 +45,9 @@ export default function RootLayout({ children }) {
       <body className={`${iranSans.className} min-h-full flex flex-col`}>
         <Header />
         <main id="content" className="z-10 relative">
-          {children}
+          <CartProvider>
+            {children}
+          </CartProvider>
         </main>
         <BackgroundUi />
       </body>

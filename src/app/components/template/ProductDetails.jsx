@@ -5,7 +5,7 @@ import FastOrderButton from "../common/Button/FastOrderButton";
 import useShoppingCart from "@/app/Hook/useShoppingCart";
 
 const CourseDetails = ({course}) => {
-    const {cart , addToCart} = useShoppingCart(course);
+    const {addToCart} = useShoppingCart(course);
 
     return (
         <>
