@@ -45,3 +45,10 @@ body {
   background: #986e49;
   border-radius: 10px;
 }
+.mask-product-img{
+  mask-image: radial-gradient(
+    circle at bottom right ,
+    black 30%,
+    transparent 60%
+  );
+}
