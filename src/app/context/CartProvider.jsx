@@ -1,15 +1,24 @@
 "use client"
-import React, { useState } from 'react'
+import React, { useEffect, useState } from 'react'
 import CartContext from './ShoppingCart'
 
-function CartProvider({children}) {
+
+export function CartProvider({children}) {
     const [cart , setCart] = useState([]);
+    const [isCartLoaded, setIsCartLoaded] = useState(false);
+
+    useEffect(() => {
+        const prevCart = localStorage.getItem("shoppingCart");
+        if (prevCart) {
+            setCart(JSON.parse(prevCart));
+        }
+
+        setIsCartLoaded(true);
+    }, []);
 
     return (
-        <CartContext.Provider value={{cart , setCart}}>
+        <CartContext.Provider value={{cart , setCart, isCartLoaded}}>
             {children}
         </CartContext.Provider>
     )
 }
-
-export default CartProvider
