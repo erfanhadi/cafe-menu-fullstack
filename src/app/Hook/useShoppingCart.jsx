@@ -20,10 +20,24 @@ function useShoppingCart(products) {
                 : null;
 
         if (mainProduct) {
-            setCart(prevCart => [...prevCart, mainProduct]);;
+            setCart(prevCart => {
+                const existingItem = prevCart.find(item => item._id === mainProduct._id);
+                if (existingItem) {
+                    return prevCart.map(item =>
+                        item._id === mainProduct._id
+                            ? { ...item, quantity: (item.quantity ?? 1) + 1 }
+                            : item
+                    );
+                }
+                return [
+                    ...prevCart,
+                    { ...mainProduct, quantity: 1 }
+                ];
+            });;
         }
     };
+
     return { addToCart };
 }
 
-export default useShoppingCart
+export default useShoppingCart;
