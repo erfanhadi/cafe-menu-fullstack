@@ -6,7 +6,7 @@ import Modalcontext from '@/app/context/ModalManager';
 
 function ModalContent() {
     const {tab ,tabs} = useContext(Modalcontext);
-    const {cart} = useContext(CartContext);
+    const {cart , changeQuantity} = useContext(CartContext);
     return (
         <div className='flex-1 flex flex-col justify-start items-center pt-5 overflow-x-hidden overflow-y-auto gap-5 custom-scrollbar'>
             {tab === tabs.SHOPPING_CART && (
@@ -18,7 +18,7 @@ function ModalContent() {
                     </div>
                 ) : (
                     cart.map((item, index) => (
-                        <CartItem key={index} {...item} />
+                        <CartItem key={index} {...item} onQuantityChange={changeQuantity} />
                     ))
                 )
             )}
