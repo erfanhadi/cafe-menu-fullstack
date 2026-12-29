@@ -5,6 +5,10 @@ import React, { useContext } from 'react'
 function ModalFooter() {
     const { tab, tabs } = useContext(Modalcontext);
     const {cart} = useContext(CartContext);
+    const totalPrice = cart.reduce(
+    (total, item) => total + (item.price * (item.quantity ?? 1)),
+    0
+);
     
     
     return (
@@ -16,7 +20,7 @@ function ModalFooter() {
                             <span className='text-xl'>ثبت سفارش</span>
                         </button>
                         <span className='text-lg text-coffee-latte'>
-                            مبلغ قابل پرداخت : {cart.reduce((total, item) => total + item.price, 0).toLocaleString("fa-IR")} تومان
+                            مبلغ قابل پرداخت : {totalPrice.toLocaleString("fa-IR")} تومان
                         </span>
                     </div>
                 </div>
