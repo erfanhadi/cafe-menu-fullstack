@@ -37,7 +37,7 @@ const ProductDetails = ({product}) => {
                                 <span className="opacity-70 text-coffee-cream">تومان</span>
                             </div>
                             <button
-                            onClick={() => addToCart(course?._id)}
+                            onClick={() => addToCart(product?._id)}
                             className="h-15 transition-all duration-150 hover:opacity-90 select-none text-lg flex items-center justify-center rounded-md bg-gradient-to-t border border-coffee-caramel from-coffee-caramel to-coffee-latte gap-2 text-coffee-cream max-w-max ms-auto px-12 cursor-pointer">
                                 <FaCartPlus className="text-2xl" />
                                 افزودن

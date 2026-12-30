@@ -7,7 +7,7 @@ import { FaCartPlus } from "react-icons/fa6";
 
 import FastOrderButton from "../common/Button/FastOrderButton";
 
-const productCard = ({ _id, title, description, img, price ,fastOrder , addToCart }) => {
+const ProductCard = ({ _id, title, description, img, price ,fastOrder , addToCart }) => {
     const PRODUCT_URL = `/products/${_id}`;
 
     return (
@@ -60,4 +60,4 @@ const productCard = ({ _id, title, description, img, price ,fastOrder , addToCar
     );
 };
 
-export default productCard;
+export default ProductCard;
