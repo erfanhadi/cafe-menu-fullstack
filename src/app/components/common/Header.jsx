@@ -1,8 +1,16 @@
+"use client"
+import Modalcontext from "@/app/context/ModalManager";
 import Link from "next/link";
+import { useContext } from "react";
+import { FaShoppingCart } from "react-icons/fa";
 
 const Header = () => {
+    const {setIsModalOpen} = useContext(Modalcontext);
+    const openCart = () => {
+        setIsModalOpen(true);
+    };
     return (
-        <header className="fixed top-5 right-0 left-0 z-50 backdrop-blur-md bg-coffee-brown/20 max-w-[768px] mx-auto  border rounded-lg shadow-xl border-coffee-walnut ">
+        <header className="fixed top-5 right-0 left-0 z-50 backdrop-blur-md bg-coffee-brown/20 max-w-[600px] mx-auto  border rounded-lg shadow-xl border-coffee-walnut">
             <nav className="max-w-7xl mx-auto px-6 py-4" dir="rtl">
                 <div className="flex items-center justify-between">
                     <ul className="flex items-center gap-8">
@@ -19,7 +27,7 @@ const Header = () => {
                                 href="/"
                                 className="text-coffee-cream hover:text-coffee-latte transition-colors"
                             >
-                                درباره ما
+                                منو
                             </Link>
                         </li>
                         <li>
@@ -27,7 +35,7 @@ const Header = () => {
                                 href="/"
                                 className="text-coffee-cream hover:text-coffee-latte transition-colors"
                             >
-                                خدمات
+                                درباره ما
                             </Link>
                         </li>
                         <li>
@@ -39,9 +47,7 @@ const Header = () => {
                             </Link>
                         </li>
                     </ul>
-                    <div className="text-xl font-bold text-coffee-cream">
-                        کافه لوتوس
-                    </div>
+                    <button onClick={openCart} className="text-2xl cursor-pointer hover:text-amber-300"><FaShoppingCart /></button>
                 </div>
             </nav>
         </header>

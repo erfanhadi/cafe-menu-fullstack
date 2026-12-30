@@ -44,15 +44,15 @@ export default function RootLayout({ children }) {
       dir="rtl"
     >
       <body className={`${iranSans.className} min-h-full flex flex-col`}>
-        <Header />
-        <main id="content" className="z-10 relative">
-          <ModalProvider>
-            <CartProvider>
+        <ModalProvider>
+          <CartProvider>
+            <Header />
+            <main id="content" className="z-10 relative">
               {children}
-            </CartProvider>
-          </ModalProvider>
-        </main>
-        <BackgroundUi />
+            </main>
+            <BackgroundUi />
+          </CartProvider>
+        </ModalProvider>
       </body>
     </html>
   );
