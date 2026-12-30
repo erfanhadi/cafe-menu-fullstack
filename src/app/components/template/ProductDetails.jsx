@@ -12,7 +12,7 @@ const ProductDetails = ({product}) => {
             <section className="flex h-[332px] justify-between gap-5 mt-40 max-w-[1200px] mx-auto relative ">
                 <div className="w-1/2">
                     <img
-                        src="/images/eslint.webp"
+                        src="/images/items.webp"
                         className="rounded-lg border border-white/15 drop-shadow-xl drop-shadow-coffee-caramel/60"
                         alt=""
                     />

@@ -16,7 +16,7 @@ const ProductCard = ({ _id, title, description, img, price ,fastOrder , addToCar
             <header className="w-[90%] p-0! mx-auto min-h-[148px] rounded-lg overflow-hidden border  border-coffee-walnut/18 shadow-xl">
 
                 <Link href={PRODUCT_URL}>
-                    <img src="@/../images/eslint.webp" className="size-full object-cover" alt="" />
+                    <img src="/images/items.webp" className="size-full object-cover" alt="" />
                 </Link>
             </header>
             <main className="space-y-3 py-0! h-full flex flex-col justify-between">
