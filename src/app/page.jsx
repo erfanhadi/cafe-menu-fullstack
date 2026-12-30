@@ -1,6 +1,7 @@
 import axios from "axios";
 import ProductsList from "./components/Home/ProductsList";
 import ModalController from "./components/ShoppingCart/ModalController";
+import HeroSection from "./components/Home/HeroSection/HeroSection";
 
 export default async function Home() {
   let products;
@@ -14,6 +15,7 @@ export default async function Home() {
 
   return (
     <>
+      <HeroSection/>
       <ProductsList products={products}/>
       <ModalController/>
     </>
