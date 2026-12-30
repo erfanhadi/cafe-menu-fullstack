@@ -32,3 +32,23 @@ body {
   color: var(--foreground);
   font-family: Arial, Helvetica, sans-serif;
 }
+
+
+/* custom scrollbar  */
+.custom-scrollbar::-webkit-scrollbar{
+  width: 7px;
+}
+.custom-scrollbar::-webkit-scrollbar-track{
+  background: transparent;
+}
+.custom-scrollbar::-webkit-scrollbar-thumb{
+  background: #986e49;
+  border-radius: 10px;
+}
+.mask-product-img{
+  mask-image: radial-gradient(
+    circle at bottom right ,
+    black 30%,
+    transparent 60%
+  );
+}

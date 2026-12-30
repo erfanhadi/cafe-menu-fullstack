@@ -15,7 +15,7 @@ export default async function page({ params }) {
             notFound();
         }
         console.log(error);
-        
+
         throw error;
     }
 

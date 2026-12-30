@@ -1,3 +1,4 @@
+"use client"
 import Link from "next/link";
 import { FaDotCircle } from "react-icons/fa";
 import ClickSpark from "../common/Button/clickSpark";
@@ -6,14 +7,14 @@ import { FaCartPlus } from "react-icons/fa6";
 
 import FastOrderButton from "../common/Button/FastOrderButton";
 
-
-const productCard = ({ _id, title, description, img, price ,fastOrder }) => {
+const productCard = ({ _id, title, description, img, price ,fastOrder , addToCart }) => {
     const PRODUCT_URL = `/products/${_id}`;
 
     return (
         <article className="relative w-[full] pt-3 overflow-hidden h-97 border flex flex-col justify-between rounded-lg border-coffee-walnut/60 bg-radial-[at_0%_0%] from-coffee-latte/50 to-coffee-mocha to-40%  *:p-3 space-y-3">
             <FastOrderButton fastOrder={fastOrder} productId={_id} position={"absolute"} />
             <header className="w-[90%] p-0! mx-auto min-h-[148px] rounded-lg overflow-hidden border  border-coffee-walnut/18 shadow-xl">
+
                 <Link href={PRODUCT_URL}>
                     <img src="@/../images/eslint.webp" className="size-full object-cover" alt="" />
                 </Link>
@@ -41,7 +42,9 @@ const productCard = ({ _id, title, description, img, price ,fastOrder }) => {
                         sparkRadius={30}
                         duration={500}
                     >
-                        <button className="flex items-center px-12 py-2 rounded-xl text-2xl text-coffee-cream transition-all duration-150 border cursor-pointer border-coffee-cream/60 bg-coffee-latte hover:opacity-90 gap-1">
+                        <button
+                        onClick={() => addToCart(_id)}
+                        className="flex items-center px-12 py-2 rounded-xl text-2xl text-coffee-cream transition-all duration-150 border cursor-pointer border-coffee-cream/60 bg-coffee-latte hover:opacity-90 gap-1">
                             <FaCartPlus />
                         </button>
                     </ClickSpark>
