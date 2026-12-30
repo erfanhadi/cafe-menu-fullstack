@@ -19,7 +19,7 @@ function CartItem({ title, price, quantity, _id, onQuantityChange }) {
                 </div>
                 <div className='mr-4 flex flex-1  justify-between items-center'>
                     <div className='w-[50%] h-full flex items-center justify-end '>
-                        <p className='text-amber-400'>{totalPrice.toLocaleString("fa")} تومان</p>
+                        {quantity > 1 && <p className='text-amber-400'>{totalPrice.toLocaleString("fa")} تومان</p>}
                     </div>
                     <div className="h-[50%] w-[40%] rounded-2xl border border-[#634832] grid grid-cols-3 overflow-hidden">
                         <button

@@ -1,6 +1,6 @@
 import Modalcontext from '@/app/context/ModalManager';
 import React, { useContext } from 'react'
-import { IoMdCloseCircleOutline } from 'react-icons/io';
+import { MdClose } from 'react-icons/md';
 
 function CloseButton() {
     const {setIsModalOpen} = useContext(Modalcontext);
@@ -10,7 +10,7 @@ function CloseButton() {
 
     return (
         <button onClick={handleClose}>
-            <IoMdCloseCircleOutline className='size-10 text-red-500 cursor-pointer' />
+            <MdClose className='size-10 text-red-500 cursor-pointer' />
         </button>
     )
 }
