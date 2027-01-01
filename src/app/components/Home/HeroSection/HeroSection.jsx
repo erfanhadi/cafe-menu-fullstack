@@ -7,12 +7,12 @@ import RotatingMenu from './RotatingMenu'
 function HeroSection() {
     return (
         <section className='w-full h-screen relative flex justify-end overflow-hidden bg-linear-to-b from-coffee-cream to-coffee-dark'>
-            <div className='h-full w-[80%] relative flex flex-col items-end p-4'>
+            <div className='h-full w-[80%] relative flex flex-col items-end p-4 z-40'>
                 <HeroDecoration/>
-                <div className=' relative z-40'>
+                <div className=' relative z-50'>
                     <img src="@/../images/cafe-logo.svg" alt="" className='w-30' />
                 </div>
-                <div dir='ltr' className='w-1/2 flex-1 my-40 p-10 relative flex flex-col items-start'>
+                <div dir='ltr' className='w-1/2 flex-1 my-40 p-10 relative flex flex-col items-start z-50'>
                     <h1 className='text-6xl text-coffee-dark font-bold'>Good Coffee</h1>
                     <div className='flex gap-2'>
                         <h1 className='text-7xl text-coffee-caramel font-bold'>Better</h1>

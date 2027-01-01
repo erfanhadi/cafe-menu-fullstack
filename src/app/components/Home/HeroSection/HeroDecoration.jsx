@@ -9,7 +9,7 @@ function HeroDecoration() {
             viewBox="0 0 1357 1024"
             fill="none"
             xmlns="http://www.w3.org/2000/svg"
-            className="absolute top-0 left-0 h-full w-full"
+            className="absolute top-0 left-0 h-full w-full z-40"
         >
             <defs>
                 {/* Top Gradient: Dark to Light */}
